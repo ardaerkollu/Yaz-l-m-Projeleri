@@ -1,0 +1,34 @@
+// L293D ve Motor Bağlantı Pinleri
+const int enablePin = 12; // Motoru aktif eden pin (Pembe kablo)
+const int motorPin1 = 11; // Motor yön pini 1 (Gri kablo)
+const int motorPin2 = 10; // Motor yön pini 2 (Gri kablo)
+
+void setup() {
+  // Tüm motor kontrol pinlerini çıkış olarak ayarlıyoruz
+  pinMode(enablePin, OUTPUT);
+  pinMode(motorPin1, OUTPUT);
+  pinMode(motorPin2, OUTPUT);
+}
+
+void loop() {
+  // --- 1. ADIM: Motoru İleri Yönde Çalıştır ---
+  digitalWrite(enablePin, HIGH); // Sürücüyü aktif et
+  digitalWrite(motorPin1, HIGH);
+  digitalWrite(motorPin2, LOW);
+  delay(3000); // 3 saniye boyunca ileri dönsün
+
+  // --- 2. ADIM: Motoru Durdur ---
+  digitalWrite(motorPin1, LOW);
+  digitalWrite(motorPin2, LOW);
+  delay(1000); // 1 saniye duraklasın
+
+  // --- 3. ADIM: Motoru Geri Yönde Çalıştır ---
+  digitalWrite(motorPin1, LOW);
+  digitalWrite(motorPin2, HIGH);
+  delay(3000); // 3 saniye boyunca geri dönsün
+
+  // --- 4. ADIM: Motoru Tekrar Durdur ---
+  digitalWrite(motorPin1, LOW);
+  digitalWrite(motorPin2, LOW);
+  delay(1000); // 1 saniye duraklasın ve döngü başa dönsün
+}

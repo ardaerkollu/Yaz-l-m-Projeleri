@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisisel Portfolyo Sayfasi</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5e6b78;
+      --line: #dfe6ec;
+      --paper: #f7f9fb;
+      --white: #ffffff;
+      --teal: #087f8c;
+      --coral: #d95d39;
+      --gold: #c88a1a;
+      --green: #2d8f5d;
+      --shadow: 0 18px 45px rgba(23, 33, 43, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--teal), var(--coral));
+      box-shadow: 0 10px 22px rgba(8, 127, 140, 0.18);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      background: #eef4f6;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--coral);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .button.primary {
+      color: var(--white);
+      background: var(--teal);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      border-color: var(--line);
+      background: var(--white);
+    }
+
+    .portrait {
+      position: relative;
+      min-height: 470px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(rgba(23, 33, 43, 0.10), rgba(23, 33, 43, 0.14)),
+        url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80") center / cover;
+    }
+
+    .portrait-panel {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      min-height: 94px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      color: var(--white);
+      background: rgba(23, 33, 43, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      max-width: 620px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-list,
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li,
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .info-list span,
+    .contact-list span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill {
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .skill:nth-child(1) .skill-icon {
+      background: var(--coral);
+    }
+
+    .skill:nth-child(2) .skill-icon {
+      background: var(--teal);
+    }
+
+    .skill:nth-child(3) .skill-icon {
+      background: var(--gold);
+    }
+
+    .skill:nth-child(4) .skill-icon {
+      background: var(--green);
+    }
+
+    .skill h3,
+    .project h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .skill p,
+    .project p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .project-visual {
+      height: 152px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(8, 127, 140, 0.88), rgba(217, 93, 57, 0.72)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 28px);
+    }
+
+    .project:nth-child(2) .project-visual {
+      background:
+        linear-gradient(135deg, rgba(45, 143, 93, 0.9), rgba(200, 138, 26, 0.72)),
+        radial-gradient(circle at 28% 34%, rgba(255, 255, 255, 0.34) 0 12%, transparent 13%),
+        radial-gradient(circle at 68% 58%, rgba(255, 255, 255, 0.28) 0 10%, transparent 11%);
+    }
+
+    .project:nth-child(3) .project-visual {
+      background:
+        linear-gradient(135deg, rgba(23, 33, 43, 0.92), rgba(8, 127, 140, 0.78)),
+        linear-gradient(90deg, transparent 0 18%, rgba(255, 255, 255, 0.26) 18% 20%, transparent 20% 42%, rgba(255, 255, 255, 0.2) 42% 44%, transparent 44%);
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tags span {
+      padding: 6px 9px;
+      border-radius: 6px;
+      color: var(--teal);
+      background: #e7f4f5;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font: inherit;
+      background: #fbfdff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 28px 16px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    @media (max-width: 880px) {
+      .nav {
+        min-height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero,
+      .about-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        gap: 32px;
+        padding-top: 42px;
+      }
+
+      .portrait {
+        min-height: 380px;
+      }
+
+      .skills,
+      .projects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .brand span {
+        font-size: 15px;
+      }
+
+      nav a {
+        padding-inline: 10px;
+        font-size: 14px;
+      }
+
+      .lead {
+        font-size: 17px;
+      }
+
+      .portrait-panel,
+      .skills,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-panel {
+        position: static;
+        padding: 220px 14px 14px;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .info-list li,
+      .contact-list li {
+        display: grid;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#anasayfa" aria-label="Anasayfaya git">
+        <span class="brand-mark">AP</span>
+        <span>Arda'nin Portfolyosu</span>
+      </a>
+      <nav aria-label="Ana menu">
+        <ul>
+          <li><a href="#hakkimda">Hakkimda</a></li>
+          <li><a href="#beceriler">Beceriler</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#iletisim">Iletisim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="anasayfa">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Web Tasarim HTML</p>
+        <h1 id="hero-title">Merhaba, ben Arda. Modern web sayfalari tasarliyorum.</h1>
+        <p class="lead">HTML, CSS ve temel web tasarim bilgilerini kullanarak temiz, duzenli ve kullanici dostu arayuzler gelistiriyorum.</p>
+        <div class="actions">
+          <a class="button primary" href="#projeler">Projelerimi Gor</a>
+          <a class="button secondary" href="#iletisim">Iletisime Gec</a>
+        </div>
+      </div>
+
+      <div class="portrait" role="img" aria-label="Bilgisayar basinda web tasarim calisma alani">
+        <div class="portrait-panel">
+          <div class="stat">
+            <strong>HTML5</strong>
+            <span>Anlamsal etiketler</span>
+          </div>
+          <div class="stat">
+            <strong>CSS3</strong>
+            <span>Modern tasarim</span>
+          </div>
+          <div class="stat">
+            <strong>3+</strong>
+            <span>Tamamlanan proje</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimda" aria-labelledby="about-title">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Kisisel Bilgiler</p>
+          <h2 id="about-title">Hakkimda</h2>
+        </div>
+        <p>Web tasarim alaninda kendimi gelistiriyor, ogrendigim bilgileri gercek sayfa tasarimlarina donusturuyorum.</p>
+      </div>
+
+      <div class="about-grid">
+        <p>Ben Arda. Teknolojiye, tasarima ve kod yazmaya ilgi duyuyorum. Amacim sade gorunen ama etkili calisan web siteleri hazirlamak. Bu portfolyo sayfasi, ogrendigim HTML5 yapisini ve CSS tasarim becerilerimi gostermek icin hazirlandi.</p>
+        <ul class="info-list">
+          <li><span>Ad Soyad</span> Arda</li>
+          <li><span>Alan</span> Web Tasarim</li>
+          <li><span>Sehir</span> Istanbul</li>
+          <li><span>Hedef</span> Frontend gelistirici olmak</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beceriler" aria-labelledby="skills-title">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Ogrenilen Beceriler</p>
+          <h2 id="skills-title">Becerilerim</h2>
+        </div>
+        <p>Bu bolumde web tasarim dersinde ogrenilen temel teknolojiler ve uygulama becerileri yer alir.</p>
+      </div>
+
+      <div class="skills">
+        <article class="skill">
+          <div class="skill-icon">H</div>
+          <h3>HTML5</h3>
+          <p>Header, section, article ve footer gibi anlamsal etiketlerle duzenli sayfa yapisi kurma.</p>
+        </article>
+        <article class="skill">
+          <div class="skill-icon">C</div>
+          <h3>CSS3</h3>
+          <p>Renk, bosluk, grid, responsive tasarim ve hover efektleriyle modern gorunum olusturma.</p>
+        </article>
+        <article class="skill">
+          <div class="skill-icon">R</div>
+          <h3>Responsive Tasarim</h3>
+          <p>Sayfanin telefon, tablet ve bilgisayarda duzgun gorunmesini saglama.</p>
+        </article>
+        <article class="skill">
+          <div class="skill-icon">U</div>
+          <h3>UI Duzeni</h3>
+          <p>Okunabilir tipografi, dengeli kartlar ve temiz bolum gecisleriyle kullanisli arayuz hazirlama.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projeler" aria-labelledby="projects-title">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Tamamlanan Projeler</p>
+          <h2 id="projects-title">Projelerim</h2>
+        </div>
+        <p>Ders kapsaminda hazirlanan ornek calismalar burada kisa aciklamalarla listelenmistir.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"></div>
+          <div class="project-body">
+            <h3>Kisisel Tanitim Sayfasi</h3>
+            <p>Kisisel bilgiler, hedefler ve ilgi alanlarini anlatan sade bir HTML sayfasi.</p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"></div>
+          <div class="project-body">
+            <h3>Urun Kartlari Tasarimi</h3>
+            <p>Grid sistemi kullanilarak hazirlanan duzenli ve responsive kart yapisi.</p>
+            <div class="tags">
+              <span>Grid</span>
+              <span>Responsive</span>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual" aria-hidden="true"></div>
+          <div class="project-body">
+            <h3>Portfolyo Ana Sayfasi</h3>
+            <p>Hakkimda, beceriler, projeler ve iletisim bolumlerini iceren tek sayfalik tasarim.</p>
+            <div class="tags">
+              <span>HTML5</span>
+              <span>Semantik</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="iletisim" aria-labelledby="contact-title">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Iletisim Bilgileri</p>
+          <h2 id="contact-title">Iletisim</h2>
+        </div>
+        <p>Benimle proje, fikir veya is birligi hakkinda iletisime gecebilirsiniz.</p>
+      </div>
+
+      <div class="contact">
+        <ul class="contact-list">
+          <li><span>E-posta</span> arda@example.com</li>
+          <li><span>Telefon</span> +90 555 000 00 00</li>
+          <li><span>Adres</span> Istanbul, Turkiye</li>
+          <li><span>Sosyal</span> linkedin.com/in/arda</li>
+        </ul>
+
+        <form>
+          <label>
+            Adiniz
+            <input type="text" name="name" placeholder="Adinizi yazin">
+          </label>
+          <label>
+            E-posta
+            <input type="email" name="email" placeholder="ornek@mail.com">
+          </label>
+          <label>
+            Mesaj
+            <textarea name="message" placeholder="Mesajinizi yazin"></textarea>
+          </label>
+          <button class="button primary" type="submit">Mesaj Gonder</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026 Arda'nin Kisisel Portfolyo Sayfasi. HTML5 anlamsal etiketleri kullanilarak hazirlanmistir.</p>
+  </footer>
+
+</body>
+</html>
